@@ -1,4 +1,4 @@
-export default {
+const config = {
   bride: 'Srishti Sahni',
   groom: 'Vaibhav Aggarwal',
   // File names are case-sensitive once hosted (.JPG ≠ .jpg)
@@ -15,7 +15,7 @@ export default {
   // reads on from the names: "Together with their families, Srishti & Vaibhav cordially invite you…"
   invite: 'cordially invite you to share in two days of love, laughter and blessings, and to stand beside them as they begin their forever.',
   date: '2027-02-02T19:00:00+05:30',
-  countdownTo: '2027-02-01T13:00:00+05:30', // countdown runs to guest check-in (1 Feb, 1:00 PM IST)
+  countdownTo: '2027-02-01T12:00:00+05:30', // countdown runs to guest check-in (1 Feb, 12:00 PM IST)
   dateText: 'Tuesday, 2 February 2027',
   families: [
     {
@@ -36,7 +36,7 @@ export default {
       {
         label: '1st February',
         items: [
-          { icons: ['checkin'], name: 'Guest Check-in', time: '1:00 PM' },
+          { icons: ['checkin'], name: 'Guest Check-in', time: '12:00 PM' },
           { icons: ['mehendi-hand'], name: 'Welcome Lunch\n& Mehendi', time: '1:00 PM' },
           { icons: ['hightea-samosa'], name: 'High-Tea', time: '5:00 PM' },
           { icons: ['rings'], name: 'Ring Ceremony\n& Sangeet', time: '7:00 PM' },
@@ -47,6 +47,12 @@ export default {
         label: '2nd February',
         items: [
           { icons: ['breakfast'], name: 'Breakfast', time: '8:00 AM' },
+          {
+            pair: [
+              { icon: 'chooda', name: 'Bride’s Chooda', time: '8:30 AM' },
+              { icon: 'reetein', name: 'Groom’s Reetein', time: '8:30 AM' },
+            ],
+          },
           { icons: ['haldi'], name: 'Haldi Carnival', time: '11:00 AM' },
           { icons: ['ghadoli'], name: 'Bride’s Ghadoli', time: '3:00 PM' },
           { icons: ['hightea'], name: 'High-Tea', time: '5:00 PM' },
@@ -172,22 +178,80 @@ export default {
     mapZoom: 9, // embedded map zoom: lower = further out (about 10 = region, 15 = streets)
   },
   instagram: 'vaibhavandsrishti', // shown at the bottom of the page; '' hides it
+  hashtag: '#SribhavWedding', // shown under the Instagram handle in the footer; '' hides it
   music: 'music.mp3', // Gallan Do (Rangle Sardar, Hargun Kaur), in public/; empty plays a soft built-in melody
   // WhatsApp / social link preview (Open Graph). Ported from wedding-invitation-2.
   share: {
     // Your live address, e.g. 'https://srishtiwedsvaibhav.com'. WhatsApp needs a full
     // https:// link to show the preview image, so the image only appears once this is set
     // (or VITE_SITE_URL is set at build time, or the site is built on Vercel).
-    siteUrl: 'https://www.vaibhavandsrishti.com',
-    image: 'og-image.jpg', // 1200×630 picture in public/; skipped if the file doesn't exist
+    siteUrl: 'https://www.vaibhav-srishti.com',
+    image: 'og-image-bride.jpg', // 1200×630 picture in public/ for the bride page; skipped if the file doesn't exist
     imageAlt: 'Srishti & Vaibhav wedding invitation',
+    // preview for <site>/groom-invite/ (names in the groom-first order)
+    imageGroom: 'og-image-groom.jpg',
+    imageAltGroom: 'Vaibhav & Srishti wedding invitation',
     description: '', // empty = built automatically from names and date
   },
   rsvp: {
     // Paste the Google Apps Script web-app URL here (see apps-script/SETUP.md).
-    endpoint: '',
+    endpoint: 'https://script.google.com/macros/s/AKfycbxxdT_U7KdCaEm0XqpUYzulUqIrK7SgS7sGECpi-9W9sSEeb3_h7cwCnBZrzMywFYlu/exec',
     whatsapp: '',
     deadline: '10th January 2027', // shown as "Please let us know by …"
     aadhaarNote: 'Please upload a photo or PDF for hotel check-in.',
   },
 }
+
+// ---------------------------------------------------------------------------------------------
+// Two versions of the invitation from this one config:
+//   <site>/bride-invite/  (and <site>/)  bride's details first (as written above)
+//   <site>/groom-invite/                 groom's details first
+// The page works out which one it is from its address. Everything else is identical.
+// ---------------------------------------------------------------------------------------------
+const path = typeof window !== 'undefined' ? window.location.pathname : '/'
+const match = path.match(/^(.*\/)(bride|groom)-invite(\/|\/index\.html)?$/)
+
+/** 'bride' or 'groom': whose details come first on this page */
+export const side = match?.[2] === 'groom' ? 'groom' : 'bride'
+
+// Images and music are relative paths (e.g. "bride.JPG"). On /bride-invite/ and /groom-invite/ they
+// must still load from the site's root folder, so prefix them with that folder.
+const root = match ? match[1] : ''
+const asset = (p) => (p && !/^(https?:|data:|\/)/.test(p) ? root + p : p)
+
+function forPage(cfg) {
+  const out = {
+    ...cfg,
+    assetBase: root,
+    bridePhoto: asset(cfg.bridePhoto),
+    groomPhoto: asset(cfg.groomPhoto),
+    music: asset(cfg.music),
+    events: cfg.events.map((e) => ({
+      ...e,
+      image: asset(e.image),
+      flora: e.flora && { ...e.flora, corner: asset(e.flora.corner), center: asset(e.flora.center) },
+    })),
+  }
+  if (side !== 'groom') return out
+  // Groom's version: swap every bride/groom pair, so the groom (and his family) come first
+  return {
+    ...out,
+    bride: out.groom, groom: out.bride,
+    bridePhoto: out.groomPhoto, groomPhoto: out.bridePhoto,
+    brideLabel: out.groomLabel, groomLabel: out.brideLabel,
+    brideLine: out.groomLine, groomLine: out.brideLine,
+    brideFrame: out.groomFrame, groomFrame: out.brideFrame,
+    families: [...out.families].reverse(),
+    compliments: [...(out.compliments || [])].reverse(),
+    // side-by-side itinerary items (Bride's Chooda | Groom's Reetein) swap sides too
+    itinerary: out.itinerary && {
+      ...out.itinerary,
+      days: out.itinerary.days.map((d) => ({
+        ...d,
+        items: d.items.map((it) => (it.pair ? { ...it, pair: [...it.pair].reverse() } : it)),
+      })),
+    },
+  }
+}
+
+export default forPage(config)

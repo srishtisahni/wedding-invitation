@@ -4,7 +4,7 @@ This is the personal wedding invitation website for **Srishti Sahni & Vaibhav Ag
 (2 February 2027, Trinantara Resort and Spa, Jim Corbett).
 
 **View the invitation:** https://srishtisahni.github.io/wedding-invitation/
-(moving to https://www.vaibhavandsrishti.com)
+(moving to https://www.vaibhav-srishti.com)
 
 This is a personal site, not a template; the names, photos and details are ours.
 

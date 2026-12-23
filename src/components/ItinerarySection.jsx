@@ -7,7 +7,7 @@ import { motion, useScroll } from 'framer-motion'
 import c from '../weddingConfig'
 import { Divider, Reveal, Toran } from './Deco'
 
-const IMG = 'itinerary/'
+const IMG = (c.assetBase || '') + 'itinerary/'
 
 // "1st February" -> 1<sup>st</sup> February
 const withSup = (s) =>

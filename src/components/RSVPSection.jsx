@@ -1,11 +1,11 @@
 import { useState } from 'react'
-import c from '../weddingConfig'
+import c, { side } from '../weddingConfig'
 import { Mandala } from './Deco'
 
 const box = 'transition focus:shadow-[0_0_18px_#c5a05a88] w-full mt-1 rounded-md border border-gold bg-white p-3'
 const ATTENDING = 'Joyfully attending'
 const DECLINED = 'Unable to attend'
-const MAX_GUESTS = 3
+const MAX_GUESTS = 5
 const MAX_PDF_BYTES = 3 * 1024 * 1024 // PDFs can't be shrunk in the browser
 const MAX_IMAGE_SIDE = 1600 // px; plenty for reading an Aadhaar card
 
@@ -44,6 +44,18 @@ async function prepareFile(file) {
   } finally {
     URL.revokeObjectURL(url)
   }
+}
+
+// A valid Indian mobile number: exactly 10 digits starting with 6–9. Spaces, dashes and a leading
+// +91 / 91 / 0 are allowed and stripped. Returns the 10 digits, or '' if invalid.
+// (apps-script/Code.gs repeats this check on the server.)
+function normalizePhone(raw) {
+  let digits = String(raw || '').replace(/[\s-]/g, '')
+  if (!/^\+?\d+$/.test(digits)) return ''
+  digits = digits.replace(/^\+/, '')
+  if (digits.length === 12 && digits.startsWith('91')) digits = digits.slice(2)
+  else if (digits.length === 11 && digits.startsWith('0')) digits = digits.slice(1)
+  return /^[6-9]\d{9}$/.test(digits) ? digits : ''
 }
 
 export default function RSVPSection() {
@@ -96,13 +108,11 @@ export default function RSVPSection() {
     const d = Object.fromEntries(new FormData(form))
     const { endpoint, whatsapp } = c.rsvp
     const name = String(d.name || '').trim()
-    const phone = String(d.phone || '').trim()
-    const digits = phone.replace(/\D/g, '')
+    const phone = normalizePhone(d.phone)
     setTriedSubmit(true)
 
     if (!name) return setMsg('Please enter your name.')
-    if (!/^\+?[\d\s-]{10,18}$/.test(phone) || digits.length < 10 || digits.length > 15)
-      return setMsg('Enter a phone number with at least 10 digits.')
+    if (!phone) return setMsg('Please enter a valid 10-digit mobile number.')
     if (missing.length)
       return setMsg(
         `Aadhaar details are missing for ${missing.length === guests ? 'all guests' : `${missing.length} of ${guests} guests`}. Please upload one for each guest before sending.`,
@@ -115,6 +125,7 @@ export default function RSVPSection() {
       guests: isAttending ? guests : 0,
       driverAccommodation: isAttending && d.driver === 'on' ? 'Yes' : 'No',
       message: String(d.message || '').trim(),
+      invite: side === 'groom' ? 'Groom' : 'Bride', // which invite link the guest used
       aadhaar: isAttending ? files.slice(0, guests).map(({ type, data }) => ({ type, data })) : [],
     }
 
@@ -181,7 +192,16 @@ export default function RSVPSection() {
           </label>
           <label className="block">
             Phone number
-            <input name="phone" type="tel" autoComplete="tel" className={box} />
+            <input
+              name="phone"
+              type="tel"
+              inputMode="numeric"
+              autoComplete="tel-national"
+              placeholder="10-digit mobile number"
+              maxLength={16}
+              onChange={(e) => { e.target.value = e.target.value.replace(/[^\d+\s-]/g, '') }}
+              className={box}
+            />
           </label>
 
           <fieldset>
@@ -280,7 +300,7 @@ export default function RSVPSection() {
                   ? `Please upload an Aadhaar for ${guests === 2 ? 'both guests' : `all ${guests} guests`}.`
                   : missing.length === 1
                     ? `Please upload an Aadhaar for guest ${missing[0] + 1}.`
-                    : `Please upload an Aadhaar for guests ${missing.map((i) => i + 1).join(' and ')}.`}
+                    : `Please upload an Aadhaar for guests ${missing.map((i) => i + 1).join(', ').replace(/, (\d+)$/, ' and $1')}.`}
             </p>
           )}
           <p role="status" className="text-center">{msg}</p>

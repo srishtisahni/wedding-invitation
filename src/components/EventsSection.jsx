@@ -18,6 +18,11 @@ function formatDate(iso) {
   return `${DAYS[day]} · ${String(d).padStart(2, '0')} ${MONTHS[m - 1]} ${y}`
 }
 
+// venue lines (e.g. "Poolside / Trinantara Resort and Spa") on each card
+const SHOW_VENUE = true
+// "View on Map" button on each card (off; the Location section further down has the map)
+const SHOW_MAP_BUTTON = false
+
 const mapsLink = (place) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place)}`
 
@@ -580,7 +585,7 @@ function EventCard({ event, flip }) {
         {/* --ev-ink = the icon's colour (see index.css) */}
         <div className="whitespace-pre-line font-cinzel text-[0.95rem] tracking-[0.06em] text-[var(--ev-ink)]">{event.time}</div>
 
-        <div className="place whitespace-pre-line text-[1rem] leading-[1.3] text-[var(--ev-ink)]">{event.venue}</div>
+        {SHOW_VENUE && <div className="place whitespace-pre-line text-[1rem] leading-[1.3] text-[var(--ev-ink)]">{event.venue}</div>}
 
         {event.tagline && (
           <div className="mt-[2px] whitespace-pre-line text-[1rem] font-bold italic text-[var(--ev-ink)]">
@@ -589,7 +594,7 @@ function EventCard({ event, flip }) {
         )}
         </div>
 
-        {event.venue && (
+        {SHOW_MAP_BUTTON && event.venue && (
           <a
             className="ev-btn mt-[10px] inline-flex cursor-pointer items-center gap-[6px] rounded-full border border-[var(--title)] bg-transparent px-[14px] py-[9px] font-cinzel text-[0.68rem] tracking-[0.14em] text-[var(--title)] uppercase no-underline transition-colors hover:bg-[var(--title)] hover:text-ivory"
             target="_blank"

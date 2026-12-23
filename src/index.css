@@ -1,5 +1,7 @@
 @tailwind base;@tailwind components;@tailwind utilities;
 html{scroll-behavior:smooth}
+/* the site has one fixed design: never let the browser or phone apply a dark theme */
+:root{color-scheme:only light}
 body{@apply bg-ivory text-maroon font-body text-base sm:text-lg leading-relaxed overflow-x-hidden antialiased}
 .h{@apply font-display font-semibold text-4xl sm:text-5xl tracking-wide leading-tight mb-6 sm:mb-8}
 .btn{@apply inline-flex items-center gap-2 rounded-full bg-maroon text-ivory px-7 py-3 border border-gold font-medium tracking-wide shadow-lg;transition:transform .3s,box-shadow .3s}

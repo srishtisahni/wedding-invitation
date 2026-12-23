@@ -28,7 +28,12 @@ export default function FooterSection(){
             {/* leading-none + small lift: Cormorant's tall line box otherwise makes the text sit low */}
             <span className="block leading-none -translate-y-[2px]">@{c.instagram}</span>
           </a>
-        )}      </Reveal>
+        )}
+        {c.hashtag&&(
+          // same font and colour as "Srishti & Vaibhav" above, at a smaller size
+          <p className="bride-groom-names mt-4 text-2xl sm:text-3xl text-champagne drop-shadow-[0_2px_16px_rgba(232,214,172,0.4)]">{c.hashtag}</p>
+        )}
+      </Reveal>
     </div>
   </footer>
 }
