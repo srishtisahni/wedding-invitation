@@ -29,6 +29,7 @@ const config = {
   ],
   // Itinerary section (after the events). icons = file names in public/itinerary/ (without .webp);
   // use "\n" in a name to force a line break. A "pair" shows two events side by side.
+  // only: 'bride' | 'groom' shows an item on that invite only (no "only" = both invites).
   itinerary: {
     eyebrow: 'Two days of fun',
     heading: 'Itinerary',
@@ -47,18 +48,14 @@ const config = {
         label: '2nd February',
         items: [
           { icons: ['breakfast'], name: 'Breakfast', time: '8:00 AM' },
-          {
-            pair: [
-              { icon: 'chooda', name: 'Bride’s Chooda', time: '8:30 AM' },
-              { icon: 'reetein', name: 'Groom’s Reetein', time: '8:30 AM' },
-            ],
-          },
+          { icons: ['chooda'], name: 'Bride’s Chooda', time: '8:30 AM', only: 'bride' },
+          { icons: ['reetein'], name: 'Groom’s Reetein', time: '8:30 AM', only: 'groom' },
           { icons: ['haldi'], name: 'Haldi Carnival', time: '11:00 AM' },
-          { icons: ['ghadoli'], name: 'Bride’s Ghadoli', time: '3:00 PM' },
+          { icons: ['ghadoli'], name: 'Bride’s Ghadoli', time: '3:00 PM', only: 'bride' },
           { icons: ['hightea'], name: 'High-Tea', time: '5:00 PM' },
-          { icons: ['sehra'], name: 'Sehra Bandhi', time: '6:00 PM' },
-          { icons: ['baraat'], name: 'Baraat', time: '7:00 PM' },
-          { icons: ['mandap'], name: 'Wedding Festivities', time: '8:00 PM' },
+          { icons: ['sehra'], name: 'Sehra Bandhi', time: '6:00 PM', only: 'groom' },
+          { icons: ['baraat'], name: 'Baraat', time: '7:00 PM', only: 'groom' },
+          { icons: ['mandap'], name: 'Wedding Festivities', time: '7:00 PM' },
         ],
       },
     ],
@@ -226,6 +223,11 @@ function forPage(cfg) {
     bridePhoto: asset(cfg.bridePhoto),
     groomPhoto: asset(cfg.groomPhoto),
     music: asset(cfg.music),
+    // itinerary items marked only: 'bride' / 'groom' appear on that invite alone
+    itinerary: cfg.itinerary && {
+      ...cfg.itinerary,
+      days: cfg.itinerary.days.map((d) => ({ ...d, items: d.items.filter((it) => !it.only || it.only === side) })),
+    },
     events: cfg.events.map((e) => ({
       ...e,
       image: asset(e.image),
