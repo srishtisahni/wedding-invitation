@@ -23,6 +23,16 @@ function resolveSiteUrl() {
   return String(share.siteUrl || '').trim().replace(/\/+$/, '');
 }
 
+// Where WhatsApp downloads the preview image from. On Netlify this is the deploy's own permanent
+// https://…netlify.app address (DEPLOY_URL), which always has a valid certificate and is never
+// redirected, so the picture works on the netlify.app link and on the custom domain, even while
+// the custom domain is still being set up. Elsewhere it's the live site address.
+function imageBase() {
+  const deployUrl = process.env.DEPLOY_URL?.trim();
+  if (process.env.NETLIFY === 'true' && deployUrl) return deployUrl.replace(/\/+$/, '');
+  return resolveSiteUrl();
+}
+
 const description =
   share.description ||
   `Together with their families, ${firstName(c.bride)} & ${firstName(c.groom)} warmly invite you to celebrate their wedding · ${c.dateText}.`;
@@ -39,7 +49,7 @@ function socialTags() {
     console.warn(`\n⚠  WhatsApp preview image public/${share.image} not found, so previews will have no picture.\n`);
   }
   // WhatsApp only fetches the preview image from an absolute https:// URL
-  const imageUrl = siteUrl && hasImage ? `${siteUrl}/${share.image.replace(/^\/+/, '')}` : '';
+  const imageUrl = siteUrl && hasImage ? `${imageBase()}/${share.image.replace(/^\/+/, '')}` : '';
   const alt = share.imageAlt || title;
 
   const tags = [
@@ -138,7 +148,7 @@ function invitePages() {
       if (share.imageAlt && share.imageAltGroom) groom = groom.replaceAll(esc(share.imageAlt), esc(share.imageAltGroom));
       if (siteUrl && share.imageGroom && share.image) {
         if (fs.existsSync(path.resolve('public', share.imageGroom))) {
-          groom = groom.replaceAll(`${siteUrl}/${share.image}`, `${siteUrl}/${share.imageGroom}`);
+          groom = groom.replaceAll(`${imageBase()}/${share.image}`, `${imageBase()}/${share.imageGroom}`);
         } else {
           console.warn(`\n⚠  Groom preview image public/${share.imageGroom} not found, so the groom page uses the bride's image.\n`);
         }
