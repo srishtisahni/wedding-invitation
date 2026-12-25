@@ -55,7 +55,7 @@ export default function HeroSection(){
     // Ganesha while centred: a fixed share of the screen (about 40% of its height, at most 340px)
     // so he's big on phones too, rather than tied to the mantra's width
     const gh=gr?gr.height:80
-    const gBoost=Math.max(GANESHA_BOOST,Math.min(window.innerHeight*.4,340,window.innerWidth*.8/0.78)/(gh*scale))
+    const gBoost=Math.max(GANESHA_BOOST,Math.min(window.innerHeight*.4,340,window.innerWidth*.8/c.ganeshaAspect)/(gh*scale))
     const up=gh*(gBoost-1), down=tr?tr.height*(TEXT_BOOST-1):0
     setStart({y:window.innerHeight/2-(r.top+r.height/2)-scale*(down-up)/2,scale,gBoost})
   },[still])
@@ -94,7 +94,7 @@ export default function HeroSection(){
           <span aria-hidden="true" className="ganesha-halo pointer-events-none absolute left-1/2 top-[45%] -z-10 h-[150%] aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full"/>
           {/* Drawn at 5× its box size and scaled down to fit (scale .2), so the browser rasterises it
               large: it stays sharp when enlarged for the intro instead of blowing up a small copy */}
-          <div className="relative h-20 sm:h-24 aspect-[778/1000]">
+          <div className="relative h-20 sm:h-24" style={{aspectRatio:c.ganeshaAspect}}>
             <img src={c.ganeshaImage} alt="Lord Ganesha" decoding="async"
               className="absolute bottom-0 left-1/2 h-[500%] w-auto max-w-none origin-bottom -translate-x-1/2 scale-[.2]"/>
           </div>

@@ -175,7 +175,11 @@ const config = {
     mapZoom: 9, // embedded map zoom: lower = further out (about 10 = region, 15 = streets)
   },
   // Ganesha at the top of the first section, one per invite (files in public/)
-  ganesha: { bride: 'ganesha-bride.webp', groom: 'ganesha-groom.webp' },
+  // aspect = width ÷ height of the image, so the layout fits each one exactly
+  ganesha: {
+    bride: { src: 'ganesha-bride.webp', aspect: 1249 / 1400 }, // watercolour
+    groom: { src: 'ganesha-groom.webp', aspect: 1111 / 1400 }, // gold
+  },
   instagram: 'vaibhavandsrishti', // shown at the bottom of the page; '' hides it
   hashtag: '#SribhavWedding', // shown under the Instagram handle in the footer; '' hides it
   music: 'music.mp3', // Gallan Do (Rangle Sardar, Hargun Kaur), in public/; empty plays a soft built-in melody
@@ -225,7 +229,8 @@ function forPage(cfg) {
     bridePhoto: asset(cfg.bridePhoto),
     groomPhoto: asset(cfg.groomPhoto),
     music: asset(cfg.music),
-    ganeshaImage: asset(cfg.ganesha?.[side] || cfg.ganesha?.bride),
+    ganeshaImage: asset((cfg.ganesha?.[side] || cfg.ganesha?.bride)?.src),
+    ganeshaAspect: (cfg.ganesha?.[side] || cfg.ganesha?.bride)?.aspect || 0.78,
     // itinerary items marked only: 'bride' / 'groom' appear on that invite alone
     itinerary: cfg.itinerary && {
       ...cfg.itinerary,
