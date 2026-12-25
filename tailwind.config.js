@@ -2,4 +2,4 @@ export default {content:['./index.html','./src/**/*.{js,jsx}'],theme:{extend:{co
 // event cards (ported from wedding-invitation-2)
 'ev-gold':'#9a7330'},
 fontFamily:{names:['"Playfair Display"','Georgia','serif'],display:['"Cormorant Garamond"','Georgia','serif'],body:['Lato','sans-serif'],
-cinzel:['Cinzel','"Times New Roman"','serif'],script:['"Great Vibes"','"Brush Script MT"','cursive']}}}}
+cinzel:['Cinzel','"Times New Roman"','serif'],script:['"Great Vibes"','"Brush Script MT"','cursive'],devanagari:['"Tiro Devanagari Sanskrit"','"Noto Serif Devanagari"','serif']}}}}

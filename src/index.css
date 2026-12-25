@@ -17,6 +17,10 @@ body{@apply bg-ivory text-maroon font-body text-base sm:text-lg leading-relaxed 
 .frame::before,.frame::after{content:'❦';position:absolute;color:#c5a05a;font-size:26px;line-height:1;pointer-events:none}
 .frame::before{top:8px;left:10px}.frame::after{bottom:8px;right:10px;transform:rotate(180deg)}
 .spin{animation:spin 90s linear infinite}
+/* warm golden glow behind the Ganesha, gently breathing */
+.ganesha-halo{background:radial-gradient(circle,rgba(255,236,170,.95) 0%,rgba(240,205,120,.55) 32%,rgba(232,200,122,.2) 55%,transparent 70%);filter:blur(4px);animation:halo 4s ease-in-out infinite}
+@keyframes halo{0%,100%{opacity:1;transform:translate(-50%,-50%) scale(1)}50%{opacity:.75;transform:translate(-50%,-50%) scale(.94)}}
+@media(prefers-reduced-motion:reduce){.ganesha-halo{animation:none}}
 .hint-bob{animation:hint-bob 1.6s ease-in-out infinite}
 @keyframes hint-bob{50%{transform:translateY(4px)}}
 @media(prefers-reduced-motion:reduce){.hint-bob{animation:none}}
