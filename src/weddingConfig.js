@@ -174,6 +174,10 @@ const config = {
     mapQuery: 'Trinantara Resort and Spa, Khempur Gebua Village, Jim Corbett, Khempur, Uttarakhand 244715',
     mapZoom: 9, // embedded map zoom: lower = further out (about 10 = region, 15 = streets)
   },
+  // Ganesha at the top of the first section (same on both invites; file in public/).
+  // aspect = width ÷ height of the image, so the layout fits it exactly.
+  // (Can be split per invite later: ganesha: { bride: {...}, groom: {...} })
+  ganesha: { src: 'ganesha.webp', aspect: 1249 / 1400 }, // watercolour
   instagram: 'vaibhavandsrishti', // shown at the bottom of the page; '' hides it
   hashtag: '#SribhavWedding', // shown under the Instagram handle in the footer; '' hides it
   music: 'music.mp3', // Gallan Do (Rangle Sardar, Hargun Kaur), in public/; empty plays a soft built-in melody
@@ -223,6 +227,8 @@ function forPage(cfg) {
     bridePhoto: asset(cfg.bridePhoto),
     groomPhoto: asset(cfg.groomPhoto),
     music: asset(cfg.music),
+    ganeshaImage: asset((cfg.ganesha?.[side] || cfg.ganesha?.bride || cfg.ganesha)?.src),
+    ganeshaAspect: (cfg.ganesha?.[side] || cfg.ganesha?.bride || cfg.ganesha)?.aspect || 0.78,
     // itinerary items marked only: 'bride' / 'groom' appear on that invite alone
     itinerary: cfg.itinerary && {
       ...cfg.itinerary,
