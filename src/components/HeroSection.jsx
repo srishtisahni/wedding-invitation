@@ -76,8 +76,10 @@ export default function HeroSection(){
   return <header className="paper relative min-h-screen flex flex-col items-center justify-start text-center px-6 pt-2 pb-20 overflow-hidden">
   <div className="relative z-10">
     {/* Ganesha and the Vakratunda mantra in gold. Laid out small at the top; during the intro it is
-        moved to the screen centre and enlarged, then glides back (shrink + move together). */}
-    <motion.div ref={blockRef} className="relative z-[2] mb-6 flex flex-col items-center text-[#a8802f] [filter:drop-shadow(0_0_6px_rgba(232,200,122,0.6))]"
+        moved to the screen centre and enlarged, then glides back (shrink + move together).
+        No CSS filter on this block: phone browsers flatten a filtered + scaled block into a small
+        bitmap and stretch it, which pixelates the Ganesha. Glows are on the text / halo instead. */}
+    <motion.div ref={blockRef} className="relative z-[2] mb-6 flex flex-col items-center text-[#a8802f]"
       initial={false}
       animate={still||!start?{y:0,scale:1}:phase==='intro'?{y:start.y,scale:start.scale}:{y:0,scale:1}}
       transition={phase==='intro'?{duration:0}:{duration:T.move,ease:[.65,0,.35,1]}}
@@ -100,7 +102,7 @@ export default function HeroSection(){
       </motion.div>
       {/* final size 12px; during the intro it's shown at TEXT_BOOST× this on top of the block's
           own enlargement, so it reads at the earlier size while centred */}
-      <motion.p ref={textRef} lang="sa" className="mt-1.5 font-devanagari text-[12px] leading-relaxed"
+      <motion.p ref={textRef} lang="sa" className="mt-1.5 font-devanagari text-[12px] leading-relaxed [text-shadow:0_0_6px_rgba(232,200,122,0.6)]"
         style={{transformOrigin:'50% 0%'}}
         initial={false}
         animate={{scale:!still&&phase==='intro'?TEXT_BOOST:1}}
