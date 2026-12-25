@@ -52,8 +52,12 @@ export default function HeroSection(){
     const scale=Math.min(2.2,(window.innerWidth-32)/Math.max(r.width,tw))
     // the Ganesha grows upward (GANESHA_BOOST) and the mantra changes size downward (TEXT_BOOST),
     // so shift by half the difference to keep the whole block centred on screen
-    const up=gr?gr.height*(GANESHA_BOOST-1):0, down=tr?tr.height*(TEXT_BOOST-1):0
-    setStart({y:window.innerHeight/2-(r.top+r.height/2)-scale*(down-up)/2,scale})
+    // Ganesha while centred: a fixed share of the screen (about 40% of its height, at most 340px)
+    // so he's big on phones too, rather than tied to the mantra's width
+    const gh=gr?gr.height:80
+    const gBoost=Math.max(GANESHA_BOOST,Math.min(window.innerHeight*.4,340,window.innerWidth*.8/0.78)/(gh*scale))
+    const up=gh*(gBoost-1), down=tr?tr.height*(TEXT_BOOST-1):0
+    setStart({y:window.innerHeight/2-(r.top+r.height/2)-scale*(down-up)/2,scale,gBoost})
   },[still])
 
   // Step through the phases, and keep the page from scrolling until the sequence finishes
@@ -82,7 +86,7 @@ export default function HeroSection(){
         {/* bigger (GANESHA_BOOST×) while centred, growing up from its base; shrinks back on the move */}
         <motion.div ref={imgRef} className="relative"
           style={{transformOrigin:'50% 100%'}} initial={false}
-          animate={{scale:!still&&phase==='intro'?GANESHA_BOOST:1}}
+          animate={{scale:!still&&phase==='intro'?(start?.gBoost||GANESHA_BOOST):1}}
           transition={phase==='intro'?{duration:0}:{duration:T.move,ease:[.65,0,.35,1]}}>
           {/* soft golden halo behind the Ganesha (scales and moves with him) */}
           <span aria-hidden="true" className="ganesha-halo pointer-events-none absolute left-1/2 top-[45%] -z-10 h-[150%] aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full"/>
