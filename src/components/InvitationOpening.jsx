@@ -11,7 +11,11 @@ function useBrowserChrome(open){useEffect(()=>{
  let meta=document.querySelector('meta[name="theme-color"]')
  if(!meta){meta=document.createElement('meta');meta.name='theme-color';document.head.appendChild(meta)}
  meta.content=color},[open])}
-export default function InvitationOpening({open,onOpen}){const still=useReducedMotion(),[go,setGo]=useState(false);useBrowserChrome(open)
+// Start downloading the Ganesha while guests are still on the doors screen, so it's ready
+// (decoded) by the time they tap "Enter invitation" and the intro begins
+function usePreloadGanesha(){useEffect(()=>{if(!c.ganeshaImage)return
+ const img=new Image();img.decoding='async';img.src=c.ganeshaImage;img.decode?.().catch(()=>{})},[])}
+export default function InvitationOpening({open,onOpen}){const still=useReducedMotion(),[go,setGo]=useState(false);useBrowserChrome(open);usePreloadGanesha()
 const enter=()=>{if(go)return;setGo(true);startMusic();setTimeout(onOpen,still?0:800)}
 const name=(t,d)=><motion.span className="block" initial={{opacity:0,y:20,filter:'blur(8px)'}} animate={{opacity:1,y:0,filter:'blur(0px)'}} transition={{delay:d,duration:1.2}}>{t}</motion.span>
 return <AnimatePresence>{!open&&<motion.div key="o" className="fixed inset-0 z-50 overflow-hidden" exit={{opacity:.99}} transition={{duration:1.9}}>
