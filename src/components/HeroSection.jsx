@@ -95,7 +95,7 @@ export default function HeroSection(){
           {/* Drawn at 5× its box size and scaled down to fit (scale .2), so the browser rasterises it
               large: it stays sharp when enlarged for the intro instead of blowing up a small copy */}
           <div className="relative h-20 sm:h-24 aspect-[778/1000]">
-            <img src={`${c.assetBase||''}ganesha.webp`} alt="Lord Ganesha" decoding="async"
+            <img src={c.ganeshaImage} alt="Lord Ganesha" decoding="async"
               className="absolute bottom-0 left-1/2 h-[500%] w-auto max-w-none origin-bottom -translate-x-1/2 scale-[.2]"/>
           </div>
         </motion.div>
