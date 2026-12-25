@@ -90,7 +90,12 @@ export default function HeroSection(){
           transition={phase==='intro'?{duration:0}:{duration:T.move,ease:[.65,0,.35,1]}}>
           {/* soft golden halo behind the Ganesha (scales and moves with him) */}
           <span aria-hidden="true" className="ganesha-halo pointer-events-none absolute left-1/2 top-[45%] -z-10 h-[150%] aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full"/>
-          <img src={`${c.assetBase||''}ganesha.webp`} alt="Lord Ganesha" decoding="async" className="relative h-20 sm:h-24 w-auto [image-rendering:auto]"/>
+          {/* Drawn at 5× its box size and scaled down to fit (scale .2), so the browser rasterises it
+              large: it stays sharp when enlarged for the intro instead of blowing up a small copy */}
+          <div className="relative h-20 sm:h-24 aspect-[778/1000]">
+            <img src={`${c.assetBase||''}ganesha.webp`} alt="Lord Ganesha" decoding="async"
+              className="absolute bottom-0 left-1/2 h-[500%] w-auto max-w-none origin-bottom -translate-x-1/2 scale-[.2]"/>
+          </div>
         </motion.div>
       </motion.div>
       {/* final size 12px; during the intro it's shown at TEXT_BOOST× this on top of the block's
