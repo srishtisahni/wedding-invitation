@@ -90,7 +90,7 @@ export default function HeroSection(){
           transition={phase==='intro'?{duration:0}:{duration:T.move,ease:[.65,0,.35,1]}}>
           {/* soft golden halo behind the Ganesha (scales and moves with him) */}
           <span aria-hidden="true" className="ganesha-halo pointer-events-none absolute left-1/2 top-[45%] -z-10 h-[150%] aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full"/>
-          <img src={`${c.assetBase||''}ganesha.webp`} alt="Lord Ganesha" className="relative h-20 sm:h-24 w-auto"/>
+          <img src={`${c.assetBase||''}ganesha.webp`} alt="Lord Ganesha" decoding="async" className="relative h-20 sm:h-24 w-auto [image-rendering:auto]"/>
         </motion.div>
       </motion.div>
       {/* final size 12px; during the intro it's shown at TEXT_BOOST× this on top of the block's
@@ -107,7 +107,7 @@ export default function HeroSection(){
 
     {/* gap so the mandala circle (centred on the "&") starts below the mantra */}
     <In d={.2} show={done} className="mt-[110px] sm:mt-[100px]"><p className={`font-display italic font-bold text-xl sm:text-2xl tracking-wide text-maroon ${glow}`}>Together with their families</p></In>
-    <h2 className="bride-groom-names text-5xl sm:text-7xl md:text-8xl my-4 drop-shadow-[0_2px_20px_rgba(232,214,172,0.85)]">
+    <h2 className="bride-groom-names text-[60px] sm:text-7xl md:text-8xl my-4 drop-shadow-[0_2px_20px_rgba(232,214,172,0.85)]">
       <In d={.5} show={done} className="shimmer">{c.bride.split(' ')[0]}</In>
       {/* the mandala is centred exactly on the "&" and shows from the start (only the "&" waits) */}
       <div className="relative z-0">
